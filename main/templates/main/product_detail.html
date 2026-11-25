@@ -1,20 +1,29 @@
 {% extends "main/layout.html" %}
 
 {% block title %}
-        {{ product.name }}
+        {{ product.title }}
 {% endblock title %}
+{% block keyword %} {{ product.keyword }} {% endblock keyword %}
+{% block seo_description %} {{ product.seo_description }} {% endblock seo_description %}
 
 {% block content %}
 <!-- детальна інформація про товар-->
     <div class="detail">
         <h1>{{ product.name }}</h1><br>
-        <!-- цикл виведення фото -->
-        {% for image in images %}
-            {% if product.photo %}
-                <img src="{{ image.image.url }}" alt="{{ product.name }}"><br>
-            {% endif %}
-        {% endfor %}
-
+        <!-- Media  -->
+        <div class="media">
+            <img src="{{ product.photo.url }}" alt="{{ product.name }}">
+            {% for video in videos %}
+                {% if video.url_video %}
+                    <iframe src="{{ vodeo.url_video }}" allowfullscreen></iframe>
+                {% elif video.video %}
+                    <video src="{{ video.video.url }}" controls preload="metadata"></video>
+                {% endif %}
+            {% endfor %}
+            {% for image in images %}
+                <img src="{{ image.image.url }}" alt="{{ product.name }}">
+            {% endfor %}
+        </div>
 
             
             <p><b>{{ product.price }}</b>grn.</p><br>

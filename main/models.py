@@ -38,19 +38,30 @@ class Product(models.Model):
     update_at = models.DateTimeField(auto_now=True)
     stock = models.PositiveIntegerField(default=0)
     top_product = models.BooleanField(default=False)
+    group = models.ForeignKey(ProductGroupe, on_delete=models.SET_NULL, blank=True, null=True, related_name='products')
+
+    #SEO
+    seo_title = models.CharField(max_length=100, blank=True)
+    seo_description = models.CharField(max_length=160, blank=True)
+    seo_keywords = models.CharField(max_length=100, blank=True)
+
+    #device
     color = models.CharField(max_length=100, blank=True)
     color_code = models.CharField(max_length=7, blank=True)
     power = models.IntegerField( blank=True, null=True)
     battery_capacity = models.IntegerField( blank=True, null=True)
     guarantee = models.DecimalField(max_digits=3, decimal_places=1, blank=True, null=True)
+    #liquid
     volume_liquid = models.IntegerField( blank=True, null=True)
     taste = models.CharField(max_length=100,  blank=True)
     nicotine_capacity = models.IntegerField( blank=True, null=True)
+    #cartridge
     volume_cartridge = models.DecimalField(max_digits=3, decimal_places=1, null=True, blank=True)
     resistance = models.DecimalField(max_digits=2, decimal_places=1, blank=True, null=True)
     compatibility = models.CharField(max_length=120,  blank=True)
-    group = models.ForeignKey(ProductGroupe, on_delete=models.SET_NULL, blank=True, null=True, related_name='products')
-    
+
+
+
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slugify(self.name)
@@ -63,8 +74,12 @@ class Product(models.Model):
 
     
     
-class ProductImage(models.Model):
+class ProductMedia(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE,
-                                related_name='images')
-    image = models.ImageField(upload_to='products/extra/')
-    
+                                related_name='media')
+    image = models.ImageField(upload_to='products/extra/', blank=True)
+    video = models.FileField(upload_to='products/video', blank=True)
+    url_video = models.URLField(blank=True, max_length=500)
+
+    def __str__(self):
+         return self.product

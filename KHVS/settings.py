@@ -45,10 +45,10 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 
-    'django.middleware.csp.ContentSecurityPoliciMiddlware',
+    'django.middleware.csp.ContentSecurityPolicyMiddleware',
 ]
 SECURE_CSP = {
-    "default-src": [CSP.SELF],
+    #"default-src": [CSP.SELF],
 }
 SECURETY_CSP_REPORT_ONLY = {
     'default-crs': [CSP.SELF],
@@ -69,6 +69,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'django.template.context_processors.csp'
             ],
         },
     },
@@ -149,7 +150,7 @@ if not DEBUG :
 
 # COOKIE 
 
-SESSION_ENGINE = "django.contrib.session.backends.cached_db"
+SESSION_ENGINE = "django.contrib.sessions.backends.cached_db"
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_AGE = 60*60*24*30
 SESSION_SAVE_EVERY_REQUEST = True

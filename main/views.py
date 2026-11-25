@@ -1,6 +1,6 @@
 from django.shortcuts import render ,get_object_or_404, redirect
 from itertools import zip_longest
-from .models import Product, ProductImage
+from .models import Product, ProductMedia
 from .models import Category
 from .forms import DeviceForm, LiquidForm, CartridgeForm
 from django.http import Http404
@@ -39,6 +39,8 @@ def product_detail (request, slug):
     product = get_object_or_404(Product, slug=slug)
     top_products = get_top_products(limit_d=3, limit_l=1, limit_c=1)
     releted = get_similar_product(product, limit=5)
+    videos = product.media.filter(~Q(video='') | ~Q(url_video=''))
+    images = product.media.filter(~Q(image=''))
 
     if product.group :
         group_products = Product.objects.filter(group=product.group, stock__gt=0)
@@ -48,7 +50,9 @@ def product_detail (request, slug):
     return render(request, 'main/product_detail.html', {'top_products': top_products,
                                                         'product': product,
                                                         'releted': releted,
-                                                        'group_products': group_products})
+                                                        'group_products': group_products,
+                                                        'videos': videos,
+                                                        'images': images})
 
 
 def category_select(request):
