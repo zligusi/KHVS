@@ -82,4 +82,4 @@ class ProductMedia(models.Model):
     url_video = models.URLField(blank=True, max_length=500)
 
     def __str__(self):
-         return self.product
+         return str(self.product)

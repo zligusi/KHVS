@@ -25,6 +25,154 @@
             {% endfor %}
         </div>
 
+        <script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.media').forEach(function (media) {
+
+        const slides = Array.from(
+            media.querySelectorAll(':scope > img, :scope > video, :scope > iframe')
+        );
+
+        if (!slides.length) return;
+
+        let current = 0;
+
+        const dotsContainer = document.createElement('div');
+        dotsContainer.className = 'media-dots';
+
+        const style = document.createElement('style');
+        style.textContent = `
+            .media {
+                position: relative;
+            }
+
+            .media > img,
+            .media > video,
+            .media > iframe {
+                display: none !important;
+            }
+
+            .media > .slide-active {
+                display: block !important;
+            }
+
+            .media-arrow {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                z-index: 10;
+                width: 42px;
+                height: 42px;
+                border: none;
+                border-radius: 50%;
+                background: rgba(0, 0, 0, 0.45);
+                color: white;
+                font-size: 26px;
+                cursor: pointer;
+                transition: background 0.2s;
+            }
+
+            .media-arrow:hover {
+                background: rgba(0, 0, 0, 0.75);
+            }
+
+            .media-prev {
+                left: 10px;
+            }
+
+            .media-next {
+                right: 10px;
+            }
+
+            .media-dots {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 9px;
+                margin-top: 14px;
+            }
+
+            .media-dot {
+                width: 10px;
+                height: 10px;
+                padding: 0;
+                border: none;
+                border-radius: 50%;
+                background: #999;
+                cursor: pointer;
+                transition: background 0.2s, transform 0.2s;
+            }
+
+            .media-dot.active {
+                background: #ff8800;
+                transform: scale(1.25);
+            }
+
+            .media-dot:hover {
+                background: #ffad42;
+            }
+        `;
+
+        document.head.appendChild(style);
+
+        const prev = document.createElement('button');
+        prev.className = 'media-arrow media-prev';
+        prev.innerHTML = '&#10094;';
+        prev.type = 'button';
+        prev.setAttribute('aria-label', 'Предыдущий слайд');
+
+        const next = document.createElement('button');
+        next.className = 'media-arrow media-next';
+        next.innerHTML = '&#10095;';
+        next.type = 'button';
+        next.setAttribute('aria-label', 'Следующий слайд');
+
+        const dots = [];
+
+        slides.forEach(function (slide, index) {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'media-dot';
+            dot.setAttribute('aria-label', 'Слайд ' + (index + 1));
+
+            dot.addEventListener('click', function () {
+                showSlide(index);
+            });
+
+            dotsContainer.appendChild(dot);
+            dots.push(dot);
+        });
+
+        function showSlide(index) {
+            current = (index + slides.length) % slides.length;
+
+            slides.forEach(function (slide, i) {
+                slide.classList.toggle('slide-active', i === current);
+            });
+
+            dots.forEach(function (dot, i) {
+                dot.classList.toggle('active', i === current);
+            });
+        }
+
+        prev.addEventListener('click', function () {
+            showSlide(current - 1);
+        });
+
+        next.addEventListener('click', function () {
+            showSlide(current + 1);
+        });
+
+        if (slides.length > 1) {
+            media.appendChild(prev);
+            media.appendChild(next);
+            media.insertAdjacentElement('afterend', dotsContainer);
+        }
+
+        showSlide(0);
+    });
+});
+</script>
             
             <p><b>{{ product.price }}</b>grn.</p><br>
 

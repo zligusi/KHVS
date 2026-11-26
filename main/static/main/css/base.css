@@ -1099,3 +1099,234 @@ i::before,
     min-height: 0 !important;
     transition: none !important;
 }
+.detail {
+    width: 100%;
+}
+
+.media_slider {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.media {
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    cursor: grab;
+}
+
+.media::-webkit-scrollbar {
+    display: none;
+}
+
+.media.dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+}
+
+.media > * {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    height: 500px;
+    object-fit: contain;
+    scroll-snap-align: center;
+    border: 0;
+    background: #000;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.media_arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.media_arrow:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.media_arrow_prev {
+    left: 10px;
+}
+
+.media_arrow_next {
+    right: 10px;
+}
+
+.media_dots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12px;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.media_dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0.8;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.media_dot_active {
+    background: #ff8c00;
+    opacity: 1;
+    transform: scale(1.3);
+}
+
+@media (max-width: 768px) {
+    .media > * {
+        height: 300px;
+    }
+
+    .media_arrow {
+        display: none;
+    }
+}
+
+/* ===== PRODUCT MEDIA SLIDER ===== */
+
+.media {
+position: relative;
+}
+
+/* Слайды */
+.media > img,
+.media > video,
+.media > iframe {
+display: none !important;
+}
+
+.media > .slide-active {
+display: block !important;
+}
+
+/* Стрелки слайдера */
+.media > .media-arrow {
+position: absolute !important;
+top: 50% !important;
+transform: translateY(-50%) !important;
+
+display: flex !important;
+align-items: center !important;
+justify-content: center !important;
+
+width: 42px !important;
+height: 42px !important;
+padding: 0 !important;
+margin: 0 !important;
+
+background: transparent !important;
+border: none !important;
+box-shadow: none !important;
+border-radius: 0 !important;
+
+color: white !important;
+font-size: 28px !important;
+line-height: 1 !important;
+
+cursor: pointer !important;
+z-index: 10 !important;
+opacity: 0.8 !important;
+
+transition: opacity 0.2s ease !important;
+}
+
+/* Наведение без смещения */
+.media > .media-arrow:hover,
+.media > .media-arrow:focus,
+.media > .media-arrow:active {
+transform: translateY(-50%) !important;
+background: transparent !important;
+border: none !important;
+box-shadow: none !important;
+opacity: 1 !important;
+outline: none !important;
+}
+
+/* Левая стрелка */
+.media > .media-prev {
+left: 10px !important;
+right: auto !important;
+}
+
+/* Правая стрелка */
+.media > .media-next {
+right: 10px !important;
+left: auto !important;
+}
+
+/* Контейнер точек */
+.media-dots {
+display: flex !important;
+justify-content: center !important;
+align-items: center !important;
+gap: 9px !important;
+
+margin-top: 14px !important;
+padding: 5px 0 !important;
+}
+
+/* Круглые точки */
+.media-dots > .media-dot {
+display: block !important;
+
+width: 10px !important;
+height: 10px !important;
+min-width: 10px !important;
+min-height: 10px !important;
+
+padding: 0 !important;
+margin: 0 !important;
+
+border: none !important;
+border-radius: 50% !important;
+
+background: rgba(255, 255, 255, 0.4) !important;
+
+cursor: pointer !important;
+transform: none !important;
+box-shadow: none !important;
+transition: background 0.2s ease !important;
+}
+
+/* Активная точка */
+.media-dots > .media-dot.active {
+background: #ff8800 !important;
+}
+
+/* Наведение на точки */
+.media-dots > .media-dot:hover {
+background: rgba(255, 255, 255, 0.8) !important;
+transform: none !important;
+}
+
+/* Активная точка не теряет цвет */
+.media-dots > .media-dot.active:hover {
+background: #ff8800 !important;
+}
