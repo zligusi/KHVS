@@ -1,6 +1,6 @@
 from .models import Product
 
-def get_top_products(limit_d, limit_l, limit_c):
+def get_top_products(limit_d: int = 0, limit_l: int = 0 , limit_c: int = 0):
     devices = Product.objects.filter(top_product=True,
                                      category__name='Device'
                                      )[:limit_d]
