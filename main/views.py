@@ -6,6 +6,7 @@ from .forms import DeviceForm, LiquidForm, CartridgeForm
 from django.http import Http404
 from django.db.models import Q
 from .servis import get_similar_product, get_top_products
+from django.contrib.postgres.search import SearchQuery, SearchVector
  
 
 def home (request):
@@ -26,9 +27,11 @@ def home (request):
     if price_max :
         products = products.filter(price__lte=price_max)
     if search :
-        for word in search.strip():
-            products = products.filter(Q(description__icontains=word) | Q(name__icontains=word))
-        products = products.distinct()
+        products = products.annotate(
+            search_vector=SearchVector("name", "description", config="english")
+        ).filter(
+            search_vector=SearchQuery(search, search_type="websearch", config="english")
+        )
     
         
     return render(request, 'main/home.html', {'products': products,
