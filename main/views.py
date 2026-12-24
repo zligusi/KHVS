@@ -6,7 +6,7 @@ from .forms import DeviceForm, LiquidForm, CartridgeForm
 from django.http import Http404
 from django.db.models import Q
 from .servis import get_similar_product, get_top_products
-from django.contrib.postgres.search import SearchQuery, SearchVector
+from django.contrib.postgres.search import SearchQuery, SearchVector, SearchRank
  
 
 def home (request):
@@ -27,12 +27,10 @@ def home (request):
     if price_max :
         products = products.filter(price__lte=price_max)
     if search :
-        products = products.annotate(
-            search_vector=SearchVector("name", "description", config="english")
-        ).filter(
-            search_vector=SearchQuery(search, search_type="websearch", config="english")
-        )
-    
+        vector = SearchVector("name", weight="A", config="english") + SearchVector("description", weight="B", config="english")
+        queru = SearchQuery(search, search_type="websearch", config="english")
+
+        products = products.annotate(rank=SearchRank(vector, queru)).filter(rank__gt=0).order_by("-rank")
         
     return render(request, 'main/home.html', {'products': products,
                                               'top_products': top_product})
